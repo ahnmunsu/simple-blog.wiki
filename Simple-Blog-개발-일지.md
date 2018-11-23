@@ -307,6 +307,21 @@ HTML, CSS, JS 라이브러리인 Bootstrap 추가
 * https://getbootstrap.com/docs/4.0/components/navbar/
 
 ## navbar 하단 이미지 추가
+#### 배너 이미지 복사
+```
+ec2-user:~/environment/simpleBlog (master) $ mkdir public
+ec2-user:~/environment/simpleBlog (master) $ mkdir public/images
+ec2-user:~/environment/simpleBlog (master) $ cp <배너 이미지 파일 이름> public/images/banner-image.jpg
+```
+#### app.js 수정
+app.use(express... 부터 추가한다.
+```javascript
+var express = require("express");
+var app = express();
+
+app.use(express.static("public"));
+......
+```
 #### header.ejs 수정
 마지막 부분에 <img src=... 부터 추가한다.
 ```html
@@ -317,7 +332,7 @@ HTML, CSS, JS 라이브러리인 Bootstrap 추가
                 </ul>                
             </div>
         </nav>
-        <img src="https://github.com/ahnmunsu/simple-blog/raw/master/image/laptop-coffee-pencil-note2.jpg" class="img-fluid" alt="image">
+        <img src="/images/banner-image.jpg" class="img-fluid" alt="banner-image">
 ```
 #### 웹 접속 결과
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_banner_image.png)
