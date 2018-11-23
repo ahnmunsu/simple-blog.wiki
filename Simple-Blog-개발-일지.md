@@ -155,3 +155,34 @@ ec2-user:~/environment $ echo $PORT
 #### 웹 페이지 확인
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_web_test.png)
 **AWS EC2를 외부에서 접근하려면 security group 설정에서 허용해줘야 한다. 기본 설정은 Cloud9 쪽 접속을 제외하고 모두 drop이다.**
+
+### home.ejs 추가
+#### views 디렉토리 생성
+```
+ec2-user:~/environment/simpleBlog (master) $ mkdir views
+```
+#### home.ejs 파일 생성
+```
+ec2-user:~/environment/simpleBlog (master) $ touch views/home.ejs
+```
+#### home.ejs 파일 작성
+```html
+<h1>Hello home page!</h1>
+```
+#### app.js 파일 수정
+```javascript
+var express = require("express");
+var app = express();
+
+app.set('view engine', 'ejs');
+
+app.get("/", function(req, res) {
+    res.render("home");
+})
+
+app.listen(process.env.PORT, "0.0.0.0", function() {
+    console.log("Simple Blog Server Has Started!");
+})
+```
+#### 서버 재시작 후 웹 접속 결과
+![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_home_ejs.png)
