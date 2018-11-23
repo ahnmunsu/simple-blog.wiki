@@ -306,3 +306,18 @@ HTML, CSS, JS 라이브러리인 Bootstrap 추가
 * https://stackoverflow.com/questions/19733447/bootstrap-navbar-with-left-center-or-right-aligned-items
 * https://getbootstrap.com/docs/4.0/components/navbar/
 
+## navbar 하단 이미지 추가
+#### header.ejs 수정
+마지막 부분에 <img src=... 부터 추가한다.
+```html
+.......
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Logout</a>
+                    </li>                    
+                </ul>                
+            </div>
+        </nav>
+        <img src="https://github.com/ahnmunsu/simple-blog/raw/master/image/laptop-coffee-pencil-note2.jpg" class="img-fluid" alt="image">
+```
+#### 웹 접속 결과
+![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_banner_image.png)
