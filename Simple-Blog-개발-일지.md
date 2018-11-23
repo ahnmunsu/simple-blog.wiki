@@ -1,5 +1,5 @@
 # 1일차
-### ejs와 express 모듈이 설치된 기본 node.js 앱을 만듭니다.
+### ejs와 express 모듈이 설치된 기본 node.js 앱 작성
 
 #### 디렉토리 만들기
 ```
