@@ -224,7 +224,7 @@ footer.ejs
 
 ## 부트스트랩 Bootstrap 4 추가
 HTML, CSS, JS 라이브러리인 Bootstrap 추가
-header.ejs 수정
+#### header.ejs 수정
 ```html
 <!DOCTYPE html>
 <html>
@@ -235,7 +235,7 @@ header.ejs 수정
     
     <body>
 ```
-footer.ejs 수정
+#### footer.ejs 수정
 ```html
         <p>TradeMark Simple-Blog 2018</p>
         
@@ -245,3 +245,9 @@ footer.ejs 수정
     </body>
 </html>
 ```
+상세한 내용은 [부트스트랩 공식 페이지](https://getbootstrap.com/docs/4.0/getting-started/introduction/)에서 확인한다.
+
+#### 서버 재시작 후 웹 접속 결과
+![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_bootstrap.png)
+적용 후 폰트에 편화가 생겼다.
+
