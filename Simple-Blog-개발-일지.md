@@ -1,5 +1,5 @@
 # 1일차
-### ejs와 express 모듈이 설치된 기본 node.js 앱 작성
+## ejs와 express 모듈이 설치된 기본 node.js 앱 작성
 
 #### 디렉토리 만들기
 ```
@@ -156,7 +156,7 @@ ec2-user:~/environment $ echo $PORT
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_web_test.png)
 **AWS EC2를 외부에서 접근하려면 security group 설정에서 허용해줘야 한다. 기본 설정은 Cloud9 쪽 접속을 제외하고 모두 drop이다.**
 
-### home.ejs 추가
+## home.ejs 추가
 #### views 디렉토리 생성
 ```
 ec2-user:~/environment/simpleBlog (master) $ mkdir views
@@ -187,7 +187,7 @@ app.listen(process.env.PORT, "0.0.0.0", function() {
 #### 서버 재시작 후 웹 접속 결과
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_home_ejs.png)
 
-### header.ejs footer.ejs 추가
+## header.ejs footer.ejs 추가
 모든 페이지에 고정적으로 상하단에 들어갈 작업을 header, footer로 분리한다.
 #### home.ejs 수정
 ```html
