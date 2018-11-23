@@ -249,5 +249,60 @@ HTML, CSS, JS 라이브러리인 Bootstrap 추가
 
 #### 서버 재시작 후 웹 접속 결과
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_bootstrap.png)
-적용 후 폰트에 편화가 생겼다.
+적용 후 폰트에 변화가 생겼다.
+
+## navbar 추가
+메뉴 선택, 가입, 로그인, 로그아웃 등을 선택할 수 있는 navbar를 추가한다.  
+일단은 디자인만 기능 연결은 나중에...  
+웹 브라우저 사이즈가 작아지면 메뉴를 압축해서 보여주는 햄버거 아이콘을 표시한다.  
+
+#### header.ejs 수정
+```html
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Simple-Blog</title>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    </head>
+    
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <a class="text-secondary navbar-brand" href="#">Simple-Blog</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarText">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Posts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                </ul>
+               <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Sign in</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Logout</a>
+                    </li>                    
+                </ul>                
+            </div>
+        </nav>
+```
+
+#### 서버 재시작 후 웹 접속 결과
+브라우저 크기 large 기준
+![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_navbar_lg.png)
+브라우저 크기 middle 기준 (메뉴 선택이 없어지고 오른쪽에 햄버거가 생긴다.)
+![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_navbar_md.png)
+
+#### 참고 References
+* https://stackoverflow.com/questions/19733447/bootstrap-navbar-with-left-center-or-right-aligned-items
+* https://getbootstrap.com/docs/4.0/components/navbar/
 
