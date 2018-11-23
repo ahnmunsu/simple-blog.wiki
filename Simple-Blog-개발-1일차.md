@@ -1,13 +1,12 @@
-# 1일차
-## ejs와 express 모듈이 설치된 기본 node.js 앱 작성
+# ejs와 express 모듈이 설치된 기본 node.js 앱 작성
 
-#### 디렉토리 만들기
+## 디렉토리 만들기
 ```
 ec2-user:~/environment $ mkdir simpleBlog
 ec2-user:~/environment $ cd simpleBlog
 ec2-user:~/environment/simpleBlog $
 ```
-#### npm 초기화
+## npm 초기화
 ```
 ec2-user:~/environment/simpleBlog $ npm init
 This utility will walk you through creating a package.json file.
@@ -48,7 +47,7 @@ About to write to /home/ec2-user/environment/simpleBlog/package.json:
 
 Is this ok? (yes)
 ```
-#### ejs, express 모듈 설치
+## ejs, express 모듈 설치
 ```
 ec2-user:~/environment/simpleBlog $ npm install ejs express --save
 simpleblog@1.0.0 /home/ec2-user/environment/simpleBlog
@@ -105,7 +104,7 @@ simpleblog@1.0.0 /home/ec2-user/environment/simpleBlog
 npm WARN simpleblog@1.0.0 No repository field.
 
 ```
-#### 여기까지 완료 후에 아래와 같이 확인
+## 여기까지 완료 후에 아래와 같이 확인
 ```
 ec2-user:~/environment/simpleBlog $ cat package.json 
 {
@@ -124,11 +123,11 @@ ec2-user:~/environment/simpleBlog $ cat package.json
   }
 }
 ```
-#### app.js 생성
+## app.js 생성
 ```
 ec2-user:~/environment/simpleBlog $ touch app.js
 ```
-#### 에디터에서 app.js 파일 열고 아래와 같이 작성
+## 에디터에서 app.js 파일 열고 아래와 같이 작성
 ```javascript
 var express = require("express");
 var app = express();
@@ -141,35 +140,35 @@ app.listen(process.env.PORT, "0.0.0.0", function() {
     console.log("Simple Blog Server Has Started!");
 })
 ```
-#### app.js 실행
+## app.js 실행
 ```
 ec2-user:~/environment/simpleBlog (master) $ node app.js
 Simple Blog Server Has Started!
 ```
-#### 웹 브라우저로 서버에 접속
+## 웹 브라우저로 서버에 접속
 자신의 PORT 환경 변수는 아래 명령어로 확인 가능
 ```
 ec2-user:~/environment $ echo $PORT
 8080
 ```
-#### 웹 페이지 확인
+## 웹 페이지 확인
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_web_test.png)
 **AWS EC2를 외부에서 접근하려면 security group 설정에서 허용해줘야 한다. 기본 설정은 Cloud9 쪽 접속을 제외하고 모두 drop이다.**
 
-## home.ejs 추가
-#### views 디렉토리 생성
+# home.ejs 추가
+## views 디렉토리 생성
 ```
 ec2-user:~/environment/simpleBlog (master) $ mkdir views
 ```
-#### home.ejs 파일 생성
+## home.ejs 파일 생성
 ```
 ec2-user:~/environment/simpleBlog (master) $ touch views/home.ejs
 ```
-#### home.ejs 파일 작성
+## home.ejs 파일 작성
 ```html
 <h1>Hello home page!</h1>
 ```
-#### app.js 파일 수정
+## app.js 파일 수정
 ```javascript
 var express = require("express");
 var app = express();
@@ -184,12 +183,12 @@ app.listen(process.env.PORT, "0.0.0.0", function() {
     console.log("Simple Blog Server Has Started!");
 })
 ```
-#### 서버 재시작 후 웹 접속 결과
+## 서버 재시작 후 웹 접속 결과
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_home_ejs.png)
 
-## header.ejs footer.ejs 추가
+# header.ejs footer.ejs 추가
 모든 페이지에 고정적으로 상하단에 들어갈 작업을 header, footer로 분리한다.
-#### home.ejs 수정
+## home.ejs 수정
 ```html
 <% include ./partials/header %>
 
@@ -197,7 +196,7 @@ app.listen(process.env.PORT, "0.0.0.0", function() {
 
 <% include ./partials/footer %>
 ```
-#### header.ejs footer.ejs 작성
+## header.ejs footer.ejs 작성
 ```
 ec2-user:~/environment/simpleBlog (master) $ mkdir views/partials
 ec2-user:~/environment/simpleBlog (master) $ touch views/partials/header.ejs
@@ -219,12 +218,12 @@ footer.ejs
     </body>
 </html>
 ```
-#### 서버 재시작 후 웹 접속 결과
+## 웹 접속 결과
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_header_footer.png)
 
-## 부트스트랩 Bootstrap 4 추가
+# 부트스트랩 Bootstrap 4 추가
 HTML, CSS, JS 라이브러리인 Bootstrap 추가
-#### header.ejs 수정
+## header.ejs 수정
 ```html
 <!DOCTYPE html>
 <html>
@@ -235,7 +234,7 @@ HTML, CSS, JS 라이브러리인 Bootstrap 추가
     
     <body>
 ```
-#### footer.ejs 수정
+## footer.ejs 수정
 ```html
         <p>TradeMark Simple-Blog 2018</p>
         
@@ -247,16 +246,16 @@ HTML, CSS, JS 라이브러리인 Bootstrap 추가
 ```
 상세한 내용은 [부트스트랩 공식 페이지](https://getbootstrap.com/docs/4.0/getting-started/introduction/)에서 확인한다.
 
-#### 서버 재시작 후 웹 접속 결과
+## 웹 접속 결과
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_bootstrap.png)
 적용 후 폰트에 변화가 생겼다.
 
-## navbar 추가
+# navbar 추가
 메뉴 선택, 가입, 로그인, 로그아웃 등을 선택할 수 있는 navbar를 추가한다.  
 일단은 디자인만 기능 연결은 나중에...  
 웹 브라우저 사이즈가 작아지면 메뉴를 압축해서 보여주는 햄버거 아이콘을 표시한다.  
 
-#### header.ejs 수정
+## header.ejs 수정
 ```html
 <!DOCTYPE html>
 <html>
@@ -296,24 +295,24 @@ HTML, CSS, JS 라이브러리인 Bootstrap 추가
         </nav>
 ```
 
-#### 서버 재시작 후 웹 접속 결과
+## 웹 접속 결과
 브라우저 크기 large 기준
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_navbar_lg.png)
 브라우저 크기 middle 기준 (메뉴 선택이 없어지고 오른쪽에 햄버거가 생긴다.)
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_navbar_md.png)
 
-#### 참고 References
+## 참고 References
 * https://stackoverflow.com/questions/19733447/bootstrap-navbar-with-left-center-or-right-aligned-items
 * https://getbootstrap.com/docs/4.0/components/navbar/
 
-## navbar 하단 이미지 추가
-#### 배너 이미지 복사
+# navbar 하단 이미지 추가
+## 배너 이미지 복사
 ```
 ec2-user:~/environment/simpleBlog (master) $ mkdir public
 ec2-user:~/environment/simpleBlog (master) $ mkdir public/images
 ec2-user:~/environment/simpleBlog (master) $ cp <배너 이미지 파일 이름> public/images/banner-image.jpg
 ```
-#### app.js 수정
+## app.js 수정
 app.use(express... 부터 추가한다.
 ```javascript
 var express = require("express");
@@ -322,7 +321,7 @@ var app = express();
 app.use(express.static("public"));
 ......
 ```
-#### header.ejs 수정
+## header.ejs 수정
 마지막 부분에 <img src=... 부터 추가한다.
 ```html
 .......
@@ -334,5 +333,5 @@ app.use(express.static("public"));
         </nav>
         <img src="/images/banner-image.jpg" class="img-fluid" alt="banner-image">
 ```
-#### 웹 접속 결과
+## 서버 재시작 후 웹 접속 결과
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_banner_image.png)
