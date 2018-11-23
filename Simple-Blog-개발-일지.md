@@ -186,3 +186,38 @@ app.listen(process.env.PORT, "0.0.0.0", function() {
 ```
 #### 서버 재시작 후 웹 접속 결과
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_home_ejs.png)
+
+### header.ejs footer.ejs 추가
+모든 페이지에 고정적으로 상하단에 들어갈 작업을 header, footer로 분리한다.
+#### home.ejs 수정
+```html
+<% include ./partials/header %>
+
+<h1>Hello home page!</h1>
+
+<% include ./partials/footer %>
+```
+#### header.ejs footer.ejs 작성
+```
+ec2-user:~/environment/simpleBlog (master) $ mkdir views/partials
+ec2-user:~/environment/simpleBlog (master) $ touch views/partials/header.ejs
+ec2-user:~/environment/simpleBlog (master) $ touch views/partials/footer.ejs
+```
+header.ejs
+```html
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Simple-Blog</title>
+    </head>
+    
+    <body>
+```
+footer.ejs
+```html
+    <p>TradeMark Simple-Blog 2018</p>
+    </body>
+</html>
+```
+#### 서버 재시작 후 웹 접속 결과
+![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_header_footer.png)
