@@ -1,1 +1,2 @@
-[1일차](https://github.com/ahnmunsu/simple-blog/wiki/Simple-Blog-%EA%B0%9C%EB%B0%9C-%EC%9D%BC%EC%A7%80#1%EC%9D%BC%EC%B0%A8)
+* [1일차](https://github.com/ahnmunsu/simple-blog/wiki/Simple-Blog-%EA%B0%9C%EB%B0%9C-%EC%9D%BC%EC%A7%80#1%EC%9D%BC%EC%B0%A8)
+  * [ejs와 express 모듈이 설치된 기본 node.js 앱 작성](https://github.com/ahnmunsu/simple-blog/wiki/Simple-Blog-%EA%B0%9C%EB%B0%9C-%EC%9D%BC%EC%A7%80#ejs%EC%99%80-express-%EB%AA%A8%EB%93%88%EC%9D%B4-%EC%84%A4%EC%B9%98%EB%90%9C-%EA%B8%B0%EB%B3%B8-nodejs-%EC%95%B1%EC%9D%84-%EB%A7%8C%EB%93%AD%EB%8B%88%EB%8B%A4)
