@@ -152,6 +152,5 @@ Simple Blog Server Has Started!
 ec2-user:~/environment $ echo $PORT
 8080
 ```
-웹 페이지 확인
-![웹 접속](./wiki_img/day1_web_test.png)
-
+#### 웹 페이지 확인
+![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_web_test.png)
