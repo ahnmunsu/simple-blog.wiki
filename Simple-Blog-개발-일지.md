@@ -154,3 +154,4 @@ ec2-user:~/environment $ echo $PORT
 ```
 #### 웹 페이지 확인
 ![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_web_test.png)
+**AWS EC2를 외부에서 접근하려면 security group 설정에서 허용해줘야 한다. 기본 설정은 Cloud9 쪽 접속을 제외하고 모두 drop이다.**
