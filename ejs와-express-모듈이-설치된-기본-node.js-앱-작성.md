@@ -1,0 +1,154 @@
+## 작업 디렉토리 만들기
+```
+ec2-user:~/environment $ mkdir simpleBlog
+ec2-user:~/environment $ cd simpleBlog
+ec2-user:~/environment/simpleBlog $
+```
+## npm 초기화
+```
+ec2-user:~/environment/simpleBlog $ npm init
+This utility will walk you through creating a package.json file.
+It only covers the most common items, and tries to guess sensible defaults.
+
+See `npm help json` for definitive documentation on these fields
+and exactly what they do.
+
+Use `npm install <pkg> --save` afterwards to install a package and
+save it as a dependency in the package.json file.
+
+Press ^C at any time to quit.
+name: (simpleBlog) 
+Sorry, name can no longer contain capital letters.
+name: (simpleBlog) simpleblog
+version: (1.0.0) 
+description: Simple Blog
+entry point: (index.js) app.js
+test command: 
+git repository: 
+keywords: 
+author: Munsu Ahn
+license: (ISC) 
+About to write to /home/ec2-user/environment/simpleBlog/package.json:
+
+{
+  "name": "simpleblog",
+  "version": "1.0.0",
+  "description": "Simple Blog",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Munsu Ahn",
+  "license": "ISC"
+}
+
+
+Is this ok? (yes)
+```
+## ejs, express 모듈 설치
+```
+ec2-user:~/environment/simpleBlog $ npm install ejs express --save
+simpleblog@1.0.0 /home/ec2-user/environment/simpleBlog
+├── ejs@2.6.1 
+└─┬ express@4.16.4 
+  ├─┬ accepts@1.3.5 
+  │ ├─┬ mime-types@2.1.21 
+  │ │ └── mime-db@1.37.0 
+  │ └── negotiator@0.6.1 
+  ├── array-flatten@1.1.1 
+  ├─┬ body-parser@1.18.3 
+  │ ├── bytes@3.0.0 
+  │ ├─┬ http-errors@1.6.3 
+  │ │ └── inherits@2.0.3 
+  │ ├─┬ iconv-lite@0.4.23 
+  │ │ └── safer-buffer@2.1.2 
+  │ └── raw-body@2.3.3 
+  ├── content-disposition@0.5.2 
+  ├── content-type@1.0.4 
+  ├── cookie@0.3.1 
+  ├── cookie-signature@1.0.6 
+  ├─┬ debug@2.6.9 
+  │ └── ms@2.0.0 
+  ├── depd@1.1.2 
+  ├── encodeurl@1.0.2 
+  ├── escape-html@1.0.3 
+  ├── etag@1.8.1 
+  ├─┬ finalhandler@1.1.1 
+  │ └── unpipe@1.0.0 
+  ├── fresh@0.5.2 
+  ├── merge-descriptors@1.0.1 
+  ├── methods@1.1.2 
+  ├─┬ on-finished@2.3.0 
+  │ └── ee-first@1.1.1 
+  ├── parseurl@1.3.2 
+  ├── path-to-regexp@0.1.7 
+  ├─┬ proxy-addr@2.0.4 
+  │ ├── forwarded@0.1.2 
+  │ └── ipaddr.js@1.8.0 
+  ├── qs@6.5.2 
+  ├── range-parser@1.2.0 
+  ├── safe-buffer@5.1.2 
+  ├─┬ send@0.16.2 
+  │ ├── destroy@1.0.4 
+  │ └── mime@1.4.1 
+  ├── serve-static@1.13.2 
+  ├── setprototypeof@1.1.0 
+  ├── statuses@1.4.0 
+  ├─┬ type-is@1.6.16 
+  │ └── media-typer@0.3.0 
+  ├── utils-merge@1.0.1 
+  └── vary@1.1.2 
+
+npm WARN simpleblog@1.0.0 No repository field.
+
+```
+## 여기까지 완료 후에 아래와 같이 확인
+```
+ec2-user:~/environment/simpleBlog $ cat package.json 
+{
+  "name": "simpleblog",
+  "version": "1.0.0",
+  "description": "Simple Blog",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Munsu Ahn",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^2.6.1",
+    "express": "^4.16.4"
+  }
+}
+```
+## app.js 생성
+```
+ec2-user:~/environment/simpleBlog $ touch app.js
+```
+## 에디터에서 app.js 파일 열고 아래와 같이 작성
+```javascript
+var express = require("express");
+var app = express();
+
+app.get("/", function(req, res) {
+    res.send("this will be the blog page soon!");
+})
+
+app.listen(process.env.PORT, "0.0.0.0", function() {
+    console.log("Simple Blog Server Has Started!");
+})
+```
+## app.js 실행
+```
+ec2-user:~/environment/simpleBlog (master) $ node app.js
+Simple Blog Server Has Started!
+```
+## 웹 브라우저로 서버에 접속
+자신의 PORT 환경 변수는 아래 명령어로 확인 가능
+```
+ec2-user:~/environment $ echo $PORT
+8080
+```
+## 웹 페이지 확인
+![web](https://github.com/ahnmunsu/simple-blog/blob/master/wiki_img/day1_web_test.png)
+**AWS EC2를 외부에서 접근하려면 security group 설정에서 허용해줘야 한다. 기본 설정은 Cloud9 쪽 접속을 제외하고 모두 drop이다.**
