@@ -1,13 +1,13 @@
-#1일차
-###ejs와 express 모듈이 설치된 기본 node.js 앱을 만듭니다.
+# 1일차
+### ejs와 express 모듈이 설치된 기본 node.js 앱을 만듭니다.
 
-####디렉토리 만들기
+#### 디렉토리 만들기
 ```
 ec2-user:~/environment $ mkdir simpleBlog
 ec2-user:~/environment $ cd simpleBlog
 ec2-user:~/environment/simpleBlog $
 ```
-####npm 초기화
+#### npm 초기화
 ```
 ec2-user:~/environment/simpleBlog $ npm init
 This utility will walk you through creating a package.json file.
@@ -48,7 +48,7 @@ About to write to /home/ec2-user/environment/simpleBlog/package.json:
 
 Is this ok? (yes)
 ```
-####ejs, express 모듈 설치
+#### ejs, express 모듈 설치
 ```
 ec2-user:~/environment/simpleBlog $ npm install ejs express --save
 simpleblog@1.0.0 /home/ec2-user/environment/simpleBlog
@@ -105,7 +105,7 @@ simpleblog@1.0.0 /home/ec2-user/environment/simpleBlog
 npm WARN simpleblog@1.0.0 No repository field.
 
 ```
-####여기까지 완료 후에 아래와 같이 확인
+#### 여기까지 완료 후에 아래와 같이 확인
 ```
 ec2-user:~/environment/simpleBlog $ cat package.json 
 {
@@ -124,11 +124,11 @@ ec2-user:~/environment/simpleBlog $ cat package.json
   }
 }
 ```
-####app.js 생성
+#### app.js 생성
 ```
 ec2-user:~/environment/simpleBlog $ touch app.js
 ```
-####에디터에서 app.js 파일 열고 아래와 같이 작성
+#### 에디터에서 app.js 파일 열고 아래와 같이 작성
 ```javascript
 var express = require("express");
 var app = express();
@@ -141,12 +141,12 @@ app.listen(process.env.PORT, "0.0.0.0", function() {
     console.log("Simple Blog Server Has Started!");
 })
 ```
-####app.js 실행
+#### app.js 실행
 ```
 ec2-user:~/environment/simpleBlog (master) $ node app.js
 Simple Blog Server Has Started!
 ```
-####웹 브라우저로 서버에 접속
+#### 웹 브라우저로 서버에 접속
 자신의 PORT 환경 변수는 아래 명령어로 확인 가능
 ```
 ec2-user:~/environment $ echo $PORT
