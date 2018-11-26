@@ -1,3 +1,3 @@
 Welcome to the simple-blog wiki!
 
-왼쪽 Pages를 보세요.
+오른쪽 Pages를 보세요.
